@@ -36,7 +36,7 @@ jobs:
   root:
     if: inputs.stage != 'boot'
     needs: storage-tests
-    runs-on: macos-15
+    runs-on: ubuntu-24.04
     timeout-minutes: 180
     env:
       HOMEBREW_NO_AUTO_UPDATE: '1'
@@ -46,7 +46,12 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.14'
-      - run: brew install blacktop/tap/ipsw zstd
+      - name: Install ipsw and zstd
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq zstd
+          curl -sL https://github.com/blacktop/ipsw/releases/download/v3.1.763/ipsw_3.1.763_linux_x86_64.tar.gz | tar -xz -C "$RUNNER_TEMP"
+          ls "$RUNNER_TEMP" | head
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
       - name: Build and check original OS and SystemOS windows
         run: bash build.sh root
       - uses: actions/upload-artifact@v7.0.2
