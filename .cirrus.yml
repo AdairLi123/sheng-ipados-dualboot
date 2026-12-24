@@ -1,0 +1,14 @@
+task:
+  name: Build sheng iPadOS 27 root (macOS)
+  macos_instance:
+    image: ghcr.io/cirruslabs/macos-sonoma-xcode:latest
+  timeout_in: 180m
+  env:
+    UNIXNU_IPSW_JOBS: "12"
+  install_script:
+    - brew install blacktop/tap/ipsw zstd
+  build_script:
+    - bash build.sh root
+  artifacts:
+    path: "dist/root/*"
+    format: zip
